@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI ,HTTPException
 from datetime import datetime
 from pydantic import BaseModel, Field
 from datetime import date
@@ -29,4 +29,38 @@ def create_task(new_task: TaskCreate):
     }
     todo_list.append(task_dict)
     return {"message": "Task created", "task": task_dict}
+
+
+# 3. READ: Show all tasks
+@app.get("/tasks")
+def show_tasks():
+    return {"tasks": todo_list}
+
+
+from fastapi import  HTTPException
+
+# 4. UPDATE: Change status based on ID
+@app.put("/tasks/{task_id}")
+def update_status(task_id: int, status: str = "completed"):
+    for item in todo_list:
+        if item["id"] == task_id:
+            item["status"] = status
+            # item["task"] = t
+            return {"message": f"Task {task_id} updated", "task": item}
+    raise HTTPException(status_code=404, detail="Task not found")
+
+# 5. DELETE: Remove task based on ID
+@app.delete("/tasks/{task_id}")
+def delete_task(task_id: int):
+    for index, item in enumerate(todo_list):
+        if item["id"] == task_id:
+            deleted = todo_list.pop(index)
+            return {"message": f"Task {task_id} deleted", "task": deleted}
+    raise HTTPException(status_code=404, detail="Task not found")
+
+# NEXT CLASS
+# database sqllite -->(postgres ,supabase)
+# frontend (streamlit ,reactjs)
+# live --> docker , GCP()
+# github -->github actions(CICD devops)
 

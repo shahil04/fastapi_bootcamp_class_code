@@ -18,6 +18,7 @@
 -- run fastapi
 -- From the project root: CMD
 uv run --no-sync uvicorn todo_app_fastapi.main:app --app-dir src --host 127.0.0.1 --port 8000
+uv run --no-sync uvicorn todo_app_fastapi.main:app --app-dir src --reload
 
 or 
 ==> uvicorn todo_app_fastapi.main:app 
@@ -25,3 +26,9 @@ or
 https://www.geeksforgeeks.org/python/fastapi-uvicorn/
 
 
+
+- NEXT CLASS
+- database sqllite -->(postgres ,supabase)
+- frontend (streamlit ,reactjs)
+- live --> docker , GCP()
+- github -->github actions(CICD devops)
