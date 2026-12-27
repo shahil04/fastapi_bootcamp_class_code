@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 
 type Task = {
@@ -44,10 +45,15 @@ export default function Home() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
+  const fetchTasks = useCallback(
+    () => requestJson<{ tasks: Task[] }>("/api/tasks"),
+    [],
+  );
+
   const loadTasks = useCallback(async () => {
     try {
       setError("");
-      const result = await requestJson<{ tasks: Task[] }>("/api/tasks");
+      const result = await fetchTasks();
       setTasks(result.tasks);
     } catch (requestError) {
       setError(
@@ -58,11 +64,37 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [fetchTasks]);
 
   useEffect(() => {
-    void loadTasks();
-  }, [loadTasks]);
+    let active = true;
+
+    void fetchTasks()
+      .then((result) => {
+        if (active) {
+          setTasks(result.tasks);
+          setError("");
+        }
+      })
+      .catch((requestError: unknown) => {
+        if (active) {
+          setError(
+            requestError instanceof Error
+              ? requestError.message
+              : "Could not load tasks.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [fetchTasks]);
 
   const completedCount = tasks.filter(
     (task) => task.status === "completed",
@@ -169,12 +201,12 @@ export default function Home() {
 
       <div className="app-frame">
         <header className="topbar">
-          <a className="brand" href="/" aria-label="Daymark home">
+          <Link className="brand" href="/" aria-label="Daymark home">
             <span className="brand-mark" aria-hidden="true">
               d
             </span>
             <span>daymark</span>
-          </a>
+          </Link>
           <span className="topbar-note">A little progress, every day.</span>
         </header>
 
