@@ -30,5 +30,8 @@ https://www.geeksforgeeks.org/python/fastapi-uvicorn/
 - NEXT CLASS
 - database sqllite -->(postgres ,supabase)
 - frontend (streamlit ,reactjs)
+    - uv add streamlit
 - live --> docker , GCP()
 - github -->github actions(CICD devops)
+
+create a folder frontend and add a streamlit code with connect the  fastapi backend and also add steps_frontend.md to step to add frontend

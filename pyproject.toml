@@ -9,6 +9,8 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.168.3",
+    "requests>=2.34.2",
+    "streamlit>=1.69.0",
 ]
 
 [build-system]

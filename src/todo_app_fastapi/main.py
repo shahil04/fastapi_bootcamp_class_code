@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from datetime import date
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .database import (
     create_task as create_task_record,
@@ -30,6 +30,12 @@ class TaskCreate(BaseModel):
     task: str
     status: str = "pending"
 
+
+class TaskUpdate(BaseModel):
+    task: str = Field(min_length=1, strip_whitespace=True)
+    status: str
+
+
 @app.post("/tasks")
 def create_task(new_task: TaskCreate):
     task_dict = create_task_record(new_task.task, str(date.today()), new_task.status)
@@ -41,8 +47,8 @@ def show_tasks():
     return {"tasks": get_tasks()}
 
 @app.put("/tasks/{task_id}")
-def update_status(task_id: int, status: str = "completed"):
-    task = update_task_status(task_id, status)
+def update_status(task_id: int, task_update: TaskUpdate):
+    task = update_task_status(task_id, task_update.task, task_update.status)
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
     return {"message": f"Task {task_id} updated", "task": task}

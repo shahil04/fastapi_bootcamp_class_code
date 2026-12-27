@@ -72,11 +72,11 @@ def get_tasks():
     return [dict(row) for row in rows]
 
 
-def update_task_status(task_id: int, status: str):
+def update_task_status(task_id: int, task: str, status: str):
     with transaction() as connection:
         result = connection.execute(
-            "UPDATE tasks SET status = ? WHERE id = ?",
-            (status, task_id),
+            "UPDATE tasks SET task = ?, status = ? WHERE id = ?",
+            (task, status, task_id),
         )
 
         if result.rowcount == 0:
