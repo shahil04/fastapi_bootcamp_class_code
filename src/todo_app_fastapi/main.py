@@ -40,7 +40,6 @@ def create_task(new_task: TaskCreate):
 def show_tasks():
     return {"tasks": get_tasks()}
 
-
 @app.put("/tasks/{task_id}")
 def update_status(task_id: int, status: str = "completed"):
     task = update_task_status(task_id, status)
