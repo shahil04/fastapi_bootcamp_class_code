@@ -104,7 +104,8 @@ def delete_task(task_id: int):
 
     return dict(row)
 
-
 if __name__ == "__main__":
-    # create_tasks_table()
-    pass
+    create_tasks_table()
+
+# run in cmd 
+# python src\todo_app_fastapi\database.py
